@@ -1,0 +1,25 @@
+%TOC%
+
+=Snapshot All Linux Rootfs Files=
+
+<pre>
+
+mount | grep -v ' / '
+mount | grep -v ' / ' | sed 's/ type.*//;s/.* on /-X/'
+mount | grep -v ' / ' | sed 's/ type.*//;s/.* on /-X/' | grep ' '
+mount | grep -v ' / ' | sed 's/ type.*//;s/.* on /-X/' | tr '\n' ' '
+
+sudo -i
+FTPATH=/media/pi/g/files_tracker
+FTDESC=my_rootfs
+echo $FTPATH
+ll $FTPATH
+
+cd /
+time dirtree -s$FTPATH/${FTDESC}.dirtree $(mount | grep -v ' / ' | sed 's/ type.*//;s/.* on /-X/' | tr '\n' ' ')
+ll $FTPATH/${FTDESC}.dirtree
+chown me:me $FTPATH/${FTDESC}.dirtree
+time dirtree -r$FTPATH/${FTDESC}.dirtree -p
+time dirtree -r$FTPATH/${FTDESC}.dirtree -TT
+
+</pre>
